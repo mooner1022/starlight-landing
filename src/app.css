@@ -168,31 +168,6 @@ ul {
 	border: 0;
 }
 
-/* Section scaffolding: every section fills at least one screen, with its content centered vertically. */
-.section,
-.screen {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	min-height: 100vh;
-	min-height: 100svh;
-}
-
-/* Scales with screen height, since every section is sized to the screen. The top clears the fixed header. */
-.section {
-	padding-block: clamp(88px, 11vh, 128px);
-}
-
-.section-head {
-	max-width: 640px;
-	margin-bottom: clamp(36px, 5vw, 56px);
-}
-
-.section-head.center {
-	margin-inline: auto;
-	text-align: center;
-}
-
 .eyebrow {
 	display: inline-flex;
 	align-items: center;
@@ -212,17 +187,6 @@ ul {
 	background: currentColor;
 	transform: rotate(45deg);
 	border-radius: 1px;
-}
-
-.section-title {
-	font-size: clamp(1.75rem, 3.6vw, 2.5rem);
-	font-weight: 700;
-}
-
-.section-lead {
-	margin-top: 14px;
-	color: var(--text-muted);
-	font-size: clamp(1rem, 1.6vw, 1.125rem);
 }
 
 /* Buttons */
@@ -332,30 +296,9 @@ ul {
 	color: #9aa0bb;
 }
 
-/* Scroll reveal: content is only hidden once JS has marked the document, so it never disappears without JS. */
-.js [data-reveal] {
-	opacity: 0;
-	transform: translateY(18px);
-	transition:
-		opacity 0.7s var(--ease),
-		transform 0.7s var(--ease);
-	transition-delay: var(--reveal-delay, 0s);
-}
-
-.js [data-reveal].is-visible {
-	opacity: 1;
-	transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
-	}
-
-	.js [data-reveal] {
-		opacity: 1;
-		transform: none;
-		transition: none;
 	}
 
 	*,

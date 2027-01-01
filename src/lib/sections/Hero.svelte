@@ -1,9 +1,10 @@
 <script lang="ts">
-	import mockup from '#lib/assets/mockup.png?enhanced';
-	import Icon from '#lib/components/Icon.svelte';
-	import Logo from '#lib/components/Logo.svelte';
-	import Starfield from '#lib/components/Starfield.svelte';
-	import { getMessages } from '#lib/i18n.ts';
+	import editor from '#lib/assets/landing/editor.png?enhanced';
+	import editorPhone from '#lib/assets/landing/editor-phone.png?enhanced';
+	import island from '#lib/assets/landing/island.png?enhanced';
+	import { getLocale, getMessages } from '#lib/i18n.ts';
+	import Cloud from '#lib/landing/Cloud.svelte';
+	import Device from '#lib/landing/Device.svelte';
 	import { PLAY_STORE_URL, PRIMARY_CHANNEL, type Versions } from '#lib/versions.ts';
 
 	let {
@@ -11,305 +12,285 @@
 		onChoose
 	}: { versions: Versions | null; onChoose: (versions: Versions) => void } = $props();
 
-	const t = $derived(getMessages());
+	const locale = $derived(getLocale());
+	const t = $derived(getMessages().hero);
 	const primary = $derived(versions?.[PRIMARY_CHANNEL]);
 </script>
 
-<section id="home" class="hero night screen">
-	<Starfield />
-	<div class="container grid">
-		<div class="copy">
-			<p class="eyebrow">{t.hero.eyebrow}</p>
-			<h1>
-				<span>{t.hero.title[0]}</span>
-				<span class="accent">{t.hero.title[1]}</span>
-			</h1>
-			<p class="lead">{t.hero.lead}</p>
-
-			<div class="cta">
-				<a class="button primary download" href={PLAY_STORE_URL} rel="noopener">
-					<Icon name="play" size={20} />
-					<span>{t.hero.play}</span>
+<section id="home" class="hero">
+	<div class="container offer">
+		<h1 lang={locale}>
+			{#each t.title as line (line)}<span>{line}</span>{' '}{/each}
+		</h1>
+		<p class="text">{t.lead}</p>
+		<!-- The APK comes first: Google's rules leave features out of the Google Play build. -->
+		<div class="cta">
+			{#if versions && primary}
+				<!-- Falls back to the channel list in the download section when JS hasn't loaded. -->
+				<a
+					class="button primary"
+					href="#download"
+					aria-haspopup="dialog"
+					onclick={(event) => {
+						event.preventDefault();
+						onChoose(versions);
+					}}
+				>
+					{t.apk}
 				</a>
-				{#if versions && primary}
-					<!-- Falls back to the channel list in the download section when JS hasn't loaded. -->
-					<a
-						class="button ghost apk"
-						href="#download"
-						aria-haspopup="dialog"
-						onclick={(event) => {
-							event.preventDefault();
-							onChoose(versions);
-						}}
-					>
-						<Icon name="download" size={18} />
-						<span>{t.hero.apk}</span>
-					</a>
-				{:else}
-					<a class="button ghost apk" href="https://github.com/mooner1022/StarLight" rel="noopener">
-						<Icon name="github" size={18} />
-						<span>{t.hero.unavailable}</span>
-					</a>
-				{/if}
-			</div>
-
-			<p class="note">
-				<Icon name="smartphone" size={16} />
-				<span>
-					{t.hero.note} ·
-					<a href="https://github.com/mooner1022/StarLight" rel="noopener">{t.hero.source}</a>
-				</span>
-			</p>
+			{:else}
+				<a class="button primary" href="https://github.com/mooner1022/StarLight" rel="noopener">{t.unavailable}</a>
+			{/if}
+			<a class="button plain" href={PLAY_STORE_URL} rel="noopener">{t.play}</a>
 		</div>
-
-		<div class="visual">
-			<div class="halo" aria-hidden="true"><Logo size={520} /></div>
-			<enhanced:img
-				src={mockup}
-				alt={t.hero.mockupAlt}
-				sizes="(min-width: 1100px) 680px, (min-width: 860px) 52vw, 94vw"
-				fetchpriority="high"
-			/>
+		<div class="notes">
+			{#if primary}
+				<!-- Without the build date, which the download section shows. -->
+				<a class="text-link" href="#changes">{t.latest} {primary.version.split('-')[0]}</a>
+			{/if}
+			<p>{t.note}</p>
 		</div>
 	</div>
 
-	<a class="scroll-hint" href="#features">
-		<span>{t.hero.scroll}</span>
-		<span class="track" aria-hidden="true"><span class="meteor"></span></span>
-	</a>
+	<div class="stage">
+		<div class="cloud near"><Cloud rows={['0000000011', '0000000121', '0000001231', '0000012321', '0000123420', '0001234310', '0012343200', '0123432000', '1233210000', '1221000000', '0110000000']} /></div>
+		<div class="cloud far"><Cloud rows={['0000011', '0000121', '0001231', '0012320', '0123210', '1221000', '0110000']} /></div>
+		<div class="cloud low"><Cloud rows={['00000011', '00000121', '00012321', '00123420', '01233310', '12332000', '12210000', '01100000']} /></div>
+		<div class="shot">
+			<Device src={editor} phone={editorPhone} alt={t.editorAlt} eager>
+				<!-- What the bot in the editor sends back. -->
+				<div class="reply">
+					<p>{t.trigger}</p>
+					<div class="picture">
+						<enhanced:img src={island} alt={t.replyAlt} sizes="264px" />
+					</div>
+				</div>
+			</Device>
+		</div>
+	</div>
 </section>
 
 <style>
 	.hero {
-		position: relative;
-		overflow: hidden;
-		padding-top: clamp(112px, 14vw, 160px);
-		padding-bottom: clamp(112px, 14vh, 150px);
+		padding-top: 124px;
+		background: linear-gradient(180deg, var(--bg) 300px, var(--sky));
 	}
 
-	/* A shooting star falls down a faint track to hint that the page continues below. */
-	.scroll-hint {
-		position: absolute;
-		left: 50%;
-		bottom: clamp(20px, 4vh, 36px);
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 10px;
-		color: var(--text-faint);
-		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
-		translate: -50% 0;
-		transition: color 0.2s;
-		animation: hint-in 0.8s var(--ease) 1.2s both;
-	}
-
-	.scroll-hint:hover {
-		color: var(--text-muted);
-	}
-
-	.track {
-		position: relative;
-		width: 6px;
-		height: 48px;
-		overflow: hidden;
-	}
-
-	.track::before {
-		content: '';
-		position: absolute;
-		inset: 0 auto 0 50%;
-		width: 1px;
-		background: linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.04));
-	}
-
-	.meteor {
-		position: absolute;
-		top: -18px;
-		left: 0;
-		width: 6px;
-		height: 18px;
-		border-radius: 999px;
-		background: linear-gradient(180deg, transparent, var(--gold));
-		box-shadow: 0 6px 10px -2px rgb(223 193 153 / 0.6);
-		animation: fall 2s cubic-bezier(0.55, 0, 0.45, 1) 2s infinite;
-	}
-
-	@keyframes hint-in {
-		from {
-			opacity: 0;
-			translate: -50% -8px;
-		}
-	}
-
-	@keyframes fall {
-		0% {
-			transform: translateY(0);
-			opacity: 0;
-		}
-		15%,
-		75% {
-			opacity: 1;
-		}
-		100% {
-			transform: translateY(66px);
-			opacity: 0;
-		}
-	}
-
-	@media (max-height: 620px) {
-		.scroll-hint {
-			display: none;
-		}
-	}
-
-	.hero::after {
-		/* Soft horizon line where the night sky meets the page */
-		content: '';
-		position: absolute;
-		inset: auto 0 0;
-		height: 1px;
-		background: linear-gradient(90deg, transparent, rgb(223 193 153 / 0.35), transparent);
-	}
-
-	.grid {
-		position: relative;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		align-items: center;
-		gap: clamp(32px, 5vw, 64px);
+	.offer {
+		text-align: center;
 	}
 
 	h1 {
-		display: flex;
-		flex-direction: column;
-		font-size: clamp(2.25rem, 4.6vw, 3.25rem);
-		font-weight: 800;
-		line-height: 1.15;
-		letter-spacing: -0.035em;
+		font-size: clamp(2.75rem, 4.6vw, 3.5rem);
+		line-height: 1.2;
 	}
 
-	.accent {
-		background: linear-gradient(100deg, #f4e2c4 0%, var(--gold) 45%, var(--dusk) 100%);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
-	}
-
-	.lead {
-		max-width: 30em;
-		margin-top: 22px;
-		color: var(--text-muted);
-		font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+	.text {
+		max-width: none;
+		margin-top: 14px;
+		text-wrap: balance;
 	}
 
 	.cta {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 12px;
-		margin-top: 36px;
+		justify-content: center;
+		gap: 10px;
+		margin-top: 28px;
 	}
 
-	.download {
-		min-height: 56px;
-		padding: 0 24px;
-		font-size: 1.0625rem;
+	.cta .button {
+		min-width: 216px;
 	}
 
-	.cta .ghost {
-		min-height: 56px;
-	}
-
-	.note {
+	.notes {
 		display: flex;
-		align-items: center;
-		gap: 8px;
-		margin-top: 20px;
-		color: var(--text-faint);
-		font-size: 0.875rem;
-	}
-
-	.note a {
-		color: inherit;
-		text-decoration: underline;
-		text-underline-offset: 3px;
-	}
-
-	.note a:hover {
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: center;
+		gap: 8px 20px;
+		margin-top: 18px;
 		color: var(--text-muted);
+		font-size: 0.9375rem;
 	}
 
-	.visual {
+	/* The device runs out of the section, so the next one starts sooner. */
+	.stage {
 		position: relative;
+		overflow: hidden;
+		height: 660px;
+		margin-top: 36px;
+		padding-top: 4px;
+	}
+
+	/* Placed from the middle, so they stay by the device on any screen. */
+	.cloud {
+		position: absolute;
+		animation: drift 11s ease-in-out infinite alternate;
+	}
+
+	.near {
+		top: 290px;
+		left: calc(50% - 620px);
+		width: 320px;
+	}
+
+	.far {
+		top: 84px;
+		left: calc(50% - 640px);
+		width: 130px;
+		animation-duration: 15s;
+		animation-direction: alternate-reverse;
+	}
+
+	.low {
+		top: 474px;
+		right: calc(50% - 600px);
+		width: 230px;
+		animation-duration: 13s;
+		animation-direction: alternate-reverse;
+	}
+
+	@keyframes drift {
+		to {
+			transform: translateX(22px);
+		}
+	}
+
+	.shot {
+		position: relative;
+		width: min(780px, 100% - 48px);
+		margin-inline: auto;
+	}
+
+	.reply {
+		position: absolute;
+		top: 150px;
+		right: max(-118px, 406px - 50vw);
 		display: grid;
-		place-items: center;
-		margin-right: calc(var(--gutter) * -1);
+		gap: 10px;
+		width: 264px;
 	}
 
-	.visual :global(img) {
-		position: relative;
+	.reply p {
+		justify-self: end;
+		padding: 9px 17px;
+		border-radius: 19px 5px 19px 19px;
+		background: #dfc199;
+		box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5);
+		color: #2b2318;
+		font-size: 1.0625rem;
+		font-weight: 600;
+		animation: arrive 0.4s var(--ease) 0.5s backwards;
+	}
+
+	.picture {
+		animation: arrive 0.5s var(--ease) 1.1s backwards;
+	}
+
+	.picture :global(img) {
+		display: block;
 		width: 100%;
 		height: auto;
-		filter: drop-shadow(0 40px 60px rgb(0 0 0 / 0.45));
-		animation: rise 1.1s var(--ease) both;
+		border-radius: 20px;
+		box-shadow: 0 24px 50px -16px rgb(0 0 0 / 0.6);
 	}
 
-	.halo {
-		position: absolute;
-		display: grid;
-		place-items: center;
-		color: var(--gold);
-		opacity: 0.07;
-		animation: spin 120s linear infinite;
-	}
-
-	.halo::before {
-		content: '';
-		position: absolute;
-		width: 70%;
-		height: 70%;
-		border-radius: 50%;
-		background: radial-gradient(circle, rgb(223 193 153 / 0.9), transparent 70%);
-		filter: blur(40px);
-	}
-
-	@keyframes spin {
-		to {
-			rotate: 360deg;
-		}
-	}
-
-	@keyframes rise {
+	@keyframes arrive {
 		from {
 			opacity: 0;
-			transform: translateY(24px);
+			transform: translateY(14px);
 		}
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		.reply p,
+		.picture,
+		.cloud {
+			animation: none;
+		}
+	}
+
+	/* No room beside the device. */
 	@media (max-width: 860px) {
-		.grid {
-			grid-template-columns: 1fr;
+		.cloud {
+			display: none;
 		}
 
-		.visual {
-			margin-right: 0;
+		.stage {
+			height: min(660px, 96vw);
 		}
 
-		.halo :global(svg) {
-			width: 360px;
-			height: 360px;
+		.reply {
+			right: -12px;
+			width: min(264px, 36vw);
 		}
 	}
 
-	@media (max-width: 480px) {
+	@media (max-width: 600px) {
+		.hero {
+			padding-top: 92px;
+		}
+
+		h1 {
+			font-size: min(2.25rem, 9.4vw);
+		}
+
+		h1:lang(en) {
+			font-size: min(2.25rem, 7vw);
+		}
+
+		h1 span {
+			display: block;
+		}
+
 		.cta {
-			flex-direction: column;
+			margin-top: 24px;
 		}
 
 		.cta .button {
-			width: 100%;
+			flex: 1 1 150px;
+			min-width: 0;
+			padding-inline: 8px;
+			font-size: min(0.96875rem, 3.9vw);
+			white-space: nowrap;
+		}
+
+		.notes {
+			flex-direction: column;
+			align-items: center;
+		}
+
+		.stage {
+			margin-top: 28px;
+		}
+	}
+
+	/* All of a folded phone, with one cloud in front of it. */
+	@media (max-width: 520px) {
+		.stage {
+			height: auto;
+			padding-bottom: 52px;
+		}
+
+		.shot {
+			width: min(340px, 100% - 48px);
+		}
+
+		.reply {
+			top: 42%;
+			right: -12px;
+			width: 176px;
+		}
+
+		.low {
+			z-index: 1;
+			display: block;
+			top: auto;
+			right: auto;
+			bottom: 20px;
+			left: calc(50% - 206px);
+			width: 168px;
 		}
 	}
 </style>

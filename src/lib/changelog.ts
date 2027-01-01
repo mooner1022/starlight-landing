@@ -1,11 +1,11 @@
 /*
  * A tiny parser for the changelog files in mooner1022/starlight-version.
  * It only understands what those files use (`##`/`###` headings, `+`/`-` lists nested by
- * indentation, inline `code` and plain paragraphs) and produces data instead of HTML,
+ * indentation, inline `code`, **bold** and plain paragraphs) and produces data instead of HTML,
  * so nothing fetched at runtime is ever injected as markup.
  */
 
-export type Inline = { code: boolean; text: string };
+export type Inline = { kind: 'text' | 'code' | 'strong'; text: string };
 
 export interface ListItem {
 	content: Inline[];
@@ -24,9 +24,13 @@ export interface Release {
 
 function parseInline(text: string): Inline[] {
 	return text
-		.split('`')
-		.map((part, i) => ({ code: i % 2 === 1, text: part }))
-		.filter((part) => part.text.length > 0);
+		.split(/(`[^`]+`|\*\*.+?\*\*)/)
+		.filter((part) => part.length > 0)
+		.map((part): Inline => {
+			if (/^`[^`]+`$/.test(part)) return { kind: 'code', text: part.slice(1, -1) };
+			if (/^\*\*.+\*\*$/.test(part)) return { kind: 'strong', text: part.slice(2, -2) };
+			return { kind: 'text', text: part };
+		});
 }
 
 /** Splits a changelog into releases, newest first, as they appear in the file. */

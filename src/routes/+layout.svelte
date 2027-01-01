@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import '../app.css';
 
 	let { children } = $props();
@@ -11,7 +12,8 @@
 		rel="stylesheet"
 		href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
 	/>
-	<meta name="theme-color" content="#0b0e1d" />
+	<!-- The landing page brings its own. -->
+	{#if page.route.id !== '/[[lang=lang]]'}<meta name="theme-color" content="#0b0e1d" />{/if}
 </svelte:head>
 
 {@render children()}
