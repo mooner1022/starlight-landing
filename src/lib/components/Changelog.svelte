@@ -5,7 +5,7 @@
 </script>
 
 {#snippet inline(parts: Inline[])}
-	{#each parts as part, i (i)}{#if part.code}<code>{part.text}</code>{:else}{part.text}{/if}{/each}
+	{#each parts as part, i (i)}{#if part.kind === 'code'}<code>{part.text}</code>{:else if part.kind === 'strong'}<strong>{part.text}</strong>{:else}{part.text}{/if}{/each}
 {/snippet}
 
 {#snippet list(items: ListItem[])}
@@ -52,6 +52,7 @@
 
 	ul {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 		padding-left: 20px;
 	}
@@ -74,5 +75,6 @@
 		background: var(--accent-soft);
 		color: var(--text);
 		font-size: 0.85em;
+		overflow-wrap: anywhere;
 	}
 </style>
