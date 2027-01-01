@@ -21,6 +21,7 @@ npm run preview  # serve the build locally
 - `src/routes/[[lang=lang]]/` — pages. Korean lives at `/`, English at `/en` (matcher in `src/params.ts`).
 - `src/lib/i18n.ts` — all copy, in Korean and English.
 - `src/lib/sections/` — the sections of the landing page.
+- `src/lib/landing/` — what only the landing page uses: its styles, the device frame, the block clouds and the code highlighter.
 - `src/lib/versions.ts` — release channels, read from [starlight-version](https://github.com/mooner1022/starlight-version).
   Versions are fetched at build time and again when the page opens; `PRIMARY_CHANNEL` picks the hero download.
 

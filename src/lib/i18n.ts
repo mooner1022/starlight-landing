@@ -1,15 +1,17 @@
 import { page } from '$app/state';
 import type { Channel } from '#lib/versions.ts';
-import type { IconName } from '#lib/components/Icon.svelte';
 import type { DocCategory, DocSection } from '#lib/docs/types.ts';
 
 export type Locale = 'ko' | 'en';
 
+/** Plugins shown on the landing page; each has an icon in `assets/landing/plugins`. */
+export type PluginId = 'discord' | 'ide' | 'webserver' | 'mcp';
+
 const ko = {
 	meta: {
-		title: 'StarLight — 스크립트로 만드는 메신저 자동응답',
+		title: 'StarLight — 폰에서 만드는 메신저 챗봇',
 		description:
-			'StarLight는 자바스크립트와 플러그인으로 확장할 수 있는 안드로이드 메신저 자동응답 앱이에요.',
+			'StarLight는 자바스크립트로 메신저 챗봇을 만들고 돌리는 안드로이드 앱이에요. 무료 오픈소스예요.',
 		privacyTitle: '개인정보 처리방침 — StarLight'
 	},
 	nav: {
@@ -23,128 +25,110 @@ const ko = {
 		switchLang: 'EN',
 		switchLangLabel: 'View in English',
 		toLight: '라이트 모드로 전환',
-		toDark: '다크 모드로 전환',
-		sections: '섹션'
-	},
-	sections: {
-		home: '홈',
-		features: '기능',
-		code: '코드',
-		plugins: '플러그인',
-		download: '다운로드',
-		openSource: '오픈소스'
+		toDark: '다크 모드로 전환'
 	},
 	hero: {
-		eyebrow: 'Project StarLight · Android',
-		title: ['스크립트로 움직이는', '메신저 자동응답'],
-		lead: '자바스크립트로 응답 규칙을 만들고, 플러그인으로 기능을 넓혀 보세요.',
-		play: 'Google Play에서 받기',
+		title: ['메신저 챗봇 개발,', '폰 하나로'],
+		lead: '자바스크립트로 봇을 만들고 바로 돌리는 안드로이드 앱이에요.',
 		apk: 'APK 내려받기',
+		play: 'Google Play에서 받기',
 		unavailable: 'GitHub에서 받기',
-		note: 'Android 8.0 이상 · 무료',
-		source: 'GPL-3.0 오픈소스',
-		mockupAlt: 'StarLight 앱의 홈 화면과 StarLight AI 화면',
-		scroll: '스크롤'
+		latest: '최신 버전',
+		note: '플러그인은 APK 버전에서만 쓸 수 있어요.',
+		editorAlt: 'StarLight 코드 에디터에서 하늘섬 봇의 자바스크립트 코드를 연 화면',
+		trigger: '섬',
+		replyAlt: '하늘섬 봇이 답장으로 보낸 그림. 구름 사이에 뜬 섬에 나무와 밭이 있어요.'
 	},
 	features: {
-		eyebrow: '기능',
-		title: '봇을 만들고 돌보는 일, 앱 하나로',
-		lead: '스크립트를 쓰고, 고치고, 지켜보는 일을 폰 안에서 끝낼 수 있어요.',
-		items: [
-			{
-				icon: 'sparkles',
-				title: 'StarLight AI',
-				body: '직접 연결한 AI와 대화하며 봇을 만들어요. 코드를 쓰고 고치고, 디버그 룸에서 시험까지 해 줘요.'
-			},
-			{
-				icon: 'layers',
-				title: '프로젝트 단위 관리',
-				body: '봇마다 프로젝트를 따로 두고, 스위치 하나로 켜고 꺼요. zip 파일로 내보내 옮길 수도 있어요.'
-			},
-			{
-				icon: 'code',
-				title: '앱 안의 코드 에디터',
-				body: '자동 완성, 문법 검사, 찾기·바꾸기를 갖춘 에디터로 폰에서 바로 스크립트를 고쳐요.'
-			},
-			{
-				icon: 'zap',
-				title: 'NeonJS 엔진',
-				body: '직접 개발한 NeonJS 엔진으로 ES2025 문법과 모듈, fetch를 쓰고, 코드 최적화로 더 빠르게 실행해요.'
-			},
-			{
-				icon: 'plug',
-				title: '플러그인 플랫폼',
-				body: '플러그인 스토어에서 새 언어와 API, 다른 메신저 연동을 더해요. 플러그인은 GitHub 판에서 쓸 수 있어요.'
-			},
-			{
-				icon: 'history',
-				title: '메신저봇 호환',
-				body: '익숙한 response(room, msg, sender, …) 함수와 API2의 BotManager로 쓴 스크립트도 돌아가요.'
-			}
-		] satisfies { icon: IconName; title: string; body: string }[],
-		extrasLabel: '그 밖에도',
-		extras: [
-			'사진·파일 보내기',
-			'디버그 룸에서 테스트',
-			'홈 화면 위젯과 로그',
-			'.env 환경 변수 로드',
-			'방 ID로 메시지 보내기',
-			'태블릿 · 폴더블 화면'
-		]
+		ai: {
+			title: ['봇 만들기,', 'AI에게 맡겨도 돼요'],
+			body: ['만들고 싶은 봇을 말해 보세요.', '오류 수정과 테스트까지 이어서 해요.'],
+			alt: 'StarLight AI 화면. 무엇을 만들어 볼까요라는 입력창 아래에 지난 대화가 있어요.',
+			label: '이렇게 부탁해 보세요',
+			requests: ['매일 아침 날씨를 알려 줘', '이 오류 좀 고쳐 줘']
+		},
+		test: {
+			title: ['채팅방에 보내기 전에', '먼저 시험해요'],
+			body: ['디버그 룸에서 봇과 대화해 보세요.', '다른 사람에게는 보이지 않아요.'],
+			alt: '디버그 룸에서 하늘섬 봇에게 메시지를 보내고 글과 그림으로 답장을 받은 화면',
+			label: '상황을 바꿔 가며 시험할 수 있어요',
+			conditions: [
+				{ name: '방 이름', value: '디버그룸' },
+				{ name: '보낸 사람', value: 'debug_sender' },
+				{ name: '단체 채팅', value: '켜짐' }
+			]
+		},
+		manage: {
+			title: ['봇이 여러 개여도', '따로 켜고 꺼요'],
+			body: ['프로젝트마다 스위치가 있어요.', '로그와 오류는 홈 화면에 모여요.'],
+			alt: '프로젝트 목록. 봇 다섯 개가 실행 중이고 저마다 스위치가 켜져 있어요.',
+			label: '눌러 보세요',
+			on: '실행 중',
+			off: '꺼짐'
+		}
 	},
 	code: {
-		eyebrow: '익숙한 코드 그대로',
-		title: '쓰던 스크립트를 옮겨 오세요',
-		body: '메신저봇 레거시 방식의 response 함수 하나로 바로 시작할 수 있어요. 메시지가 도착하면 StarLight가 이 함수를 불러 줘요.',
-		points: [
-			'room, msg, sender 같은 익숙한 인자를 그대로 받아요',
-			'replier.reply()로 같은 방에 바로 답장해요',
-			'Promise, BigInt 등 ES6 문법을 함께 쓸 수 있어요'
+		title: '쓰던 메신저봇 코드도 돌아가요',
+		body: '익숙한 방식을 고르면 돼요.',
+		styles: [
+			{
+				name: 'StarLight',
+				code: 'export function onMessage(event) {\n  if (event.message === "/핑") {\n    event.room.send("퐁!");\n  }\n}'
+			},
+			{
+				name: '메신저봇 레거시',
+				code: 'function response(\n  room, msg, sender, isGroupChat, replier\n) {\n  if (msg === "/핑") {\n    replier.reply("퐁!");\n  }\n}'
+			},
+			{
+				name: '메신저봇 API2',
+				code: 'const bot = BotManager.getCurrentBot();\n\nbot.addListener(Event.MESSAGE, (msg) => {\n  if (msg.content === "/핑") {\n    msg.reply("퐁!");\n  }\n});'
+			}
 		],
-		comment: '메시지가 올 때마다 호출돼요'
+		engine: {
+			title: '직접 만든 자바스크립트 엔진 NeonJS',
+			body: 'ECMAScript 2025 문법과 import, fetch를 쓸 수 있고, Rhino 1.7보다 약 1.8배 빨라요.',
+			measured: 'Android 에뮬레이터, 기본 모드에서 컴파일된 Rhino와 비교',
+			docs: 'NeonJS 문서 보기'
+		}
 	},
 	plugins: {
-		eyebrow: '플러그인 개발',
-		title: 'Kotlin으로 플러그인을 만들어 보세요',
-		body: 'StarLight 플러그인(.slp)은 매니페스트를 담은 안드로이드 APK예요. 전용 Gradle 플러그인이 빌드부터 검증, 기기 배포까지 맡아요. 플러그인은 GitHub 판 StarLight에서 불러와요.',
-		points: [
-			'빌드 변형마다 .slp 파일로 패키징',
-			'starlight.json 매니페스트 생성과 검증',
-			'런타임에야 드러나던 문제를 빌드 오류로 미리 확인',
-			'adb로 배포하고 앱 재시작, 로그캣까지 한 번에'
-		],
-		docs: '개발 문서 보기',
-		link: 'Gradle 플러그인 보기',
-		deployComment: '기기에 배포하고 StarLight 재시작'
+		title: '없는 기능은 플러그인으로',
+		items: [
+			{ id: 'discord', name: 'Discord', body: '디스코드 서버의 메시지도 받아요' },
+			{ id: 'ide', name: 'Web IDE', body: 'PC 브라우저에서 봇을 편집해요' },
+			{ id: 'webserver', name: 'Web Server', body: '웹훅 같은 HTTP 요청을 처리해요' },
+			{ id: 'mcp', name: 'MCP Server', body: 'Claude Code 같은 AI 도구와 이어요' }
+		] satisfies { id: PluginId; name: string; body: string }[],
+		note: '플러그인은 APK 버전에서 쓸 수 있어요. Kotlin으로 직접 만들 수도 있어요.',
+		store: '플러그인 모두 보기',
+		docs: '개발 문서 보기'
+	},
+	openSource: {
+		title: '코드는 모두 공개돼 있어요',
+		body: 'GPL\u2060-\u20603.0 오픈소스예요. 버그 제보와 PR을 환영해요.',
+		github: 'GitHub에서 보기'
 	},
 	download: {
-		eyebrow: '다운로드',
-		title: '지금 바로 시작하세요',
-		lead: 'Google Play에서 설치하세요. 플러그인이 필요하면 GitHub 판 APK를 내려받으면 돼요.',
-		steps: [
-			{ title: '설치하기', body: 'Google Play에서 설치하거나, APK를 내려받아 열어요.' },
-			{
-				title: '권한 허용하기',
-				body: '앱이 안내하는 알림 접근 등의 권한을 허용해요.'
-			},
-			{ title: '첫 봇 만들기', body: '프로젝트를 만들고 디버그 룸에서 시험해 봐요.' }
-		],
+		title: '첫 봇을 만들어 보세요',
+		lead: 'Android 8.0 이상에서 무료로 쓸 수 있어요.',
+		apk: {
+			title: 'APK',
+			body: '모든 기능을 쓸 수 있는 버전이에요. 플러그인도 설치할 수 있어요.'
+		},
 		play: {
 			name: 'Google Play',
-			body: 'Google Play가 업데이트를 맡아요. 플러그인은 쓸 수 없어요.',
-			get: '설치하기'
+			body: 'Google 정책에 맞추느라 플러그인을 비롯한 일부 기능이 빠져 있어요. 업데이트는 Google\u00a0Play가 맡아요.',
+			get: 'Google Play에서 받기'
 		},
-		apk: {
-			title: 'GitHub 판 (APK)',
-			body: '플러그인과 앱 내 업데이트를 쓸 수 있어요. Google Play 판과 한 기기에 함께 설치할 수는 없어요.'
-		},
+		both: '두 버전을 한 기기에 함께 설치할 수는 없어요.',
 		channels: {
-			release: { name: '정식', body: '가장 오래 검증된 안정 빌드예요.' },
-			beta: { name: '베타', body: '새 기능이 먼저 들어오는 빌드예요.' },
-			snapshot: { name: '스냅샷', body: '개발 중인 최신 빌드예요. 불안정할 수 있어요.' }
+			release: { name: '정식', body: '안정 빌드' },
+			beta: { name: '베타', body: '새 기능을 먼저 받는 빌드' },
+			snapshot: { name: '스냅샷', body: '개발 중인 빌드, 불안정할 수 있어요' }
 		} satisfies Record<Channel, { name: string; body: string }>,
 		recommended: '추천',
 		get: '내려받기',
+		guide: '설치와 첫 봇 만들기 안내',
 		unavailable: '버전 정보를 불러오지 못했어요.',
 		changelogTitle: '최근 변경 사항',
 		changelogAll: '전체 변경 이력',
@@ -162,12 +146,6 @@ const ko = {
 		retryAfter: '를 눌러 주세요.',
 		installHint: "설치할 때 '출처를 알 수 없는 앱 설치'를 허용해야 할 수 있어요. Google Play 판과는 한 기기에 함께 설치할 수 없어요.",
 		close: '확인'
-	},
-	openSource: {
-		title: 'StarLight는 오픈소스예요',
-		body: 'GPL-3.0 라이선스로 공개되어 있어요. 버그 제보와 PR은 언제나 환영하고, 최신 개발 내용은 nightly 브랜치에서 볼 수 있어요.',
-		github: 'GitHub에서 보기',
-		privacy: '개인정보 처리방침'
 	},
 	footer: {
 		licenseBefore: '소스 코드는 ',
@@ -272,9 +250,9 @@ export type Messages = typeof ko;
 
 const en: Messages = {
 	meta: {
-		title: 'StarLight — Scriptable messenger auto-reply',
+		title: 'StarLight — Build messenger chatbots on your phone',
 		description:
-			'StarLight is an Android messenger auto-reply app you can extend with JavaScript and plugins.',
+			'StarLight is a free, open source Android app for writing and running messenger chatbots in JavaScript.',
 		privacyTitle: 'Privacy Policy — StarLight'
 	},
 	nav: {
@@ -288,131 +266,110 @@ const en: Messages = {
 		switchLang: '한국어',
 		switchLangLabel: '한국어로 보기',
 		toLight: 'Switch to light mode',
-		toDark: 'Switch to dark mode',
-		sections: 'Sections'
-	},
-	sections: {
-		home: 'Home',
-		features: 'Features',
-		code: 'Code',
-		plugins: 'Plugins',
-		download: 'Download',
-		openSource: 'Open source'
+		toDark: 'Switch to dark mode'
 	},
 	hero: {
-		eyebrow: 'Project StarLight · Android',
-		title: ['Messenger auto-reply,', 'powered by scripts'],
-		lead: 'Write reply rules in JavaScript, then extend the app with plugins.',
-		play: 'Get it on Google Play',
+		title: ['Build messenger chatbots', 'on your phone'],
+		lead: 'An Android app for writing bots in JavaScript and running them right away.',
 		apk: 'Download the APK',
+		play: 'Get it on Google Play',
 		unavailable: 'Get it on GitHub',
-		note: 'Android 8.0+ · Free',
-		source: 'GPL-3.0 open source',
-		mockupAlt: 'StarLight home screen and StarLight AI',
-		scroll: 'Scroll'
+		latest: 'Latest version',
+		note: 'Plugins only work in the APK version.',
+		editorAlt: 'The StarLight code editor showing the JavaScript of the Haneulseom bot',
+		trigger: '섬',
+		replyAlt: 'A picture the Haneulseom bot sent as a reply: a floating island with trees and fields among clouds.'
 	},
 	features: {
-		eyebrow: 'Features',
-		title: 'Build and run your bots in one app',
-		lead: 'Write, fix and monitor your scripts without leaving your phone.',
-		items: [
-			{
-				icon: 'sparkles',
-				title: 'StarLight AI',
-				body: 'Build bots by chatting with the AI service you connect. It writes and fixes the code, then tries it in the debug room.'
-			},
-			{
-				icon: 'layers',
-				title: 'Projects',
-				body: 'Keep each bot in its own project and turn it on or off with a single switch. Export it as a zip file to move it.'
-			},
-			{
-				icon: 'code',
-				title: 'Built-in code editor',
-				body: 'Edit scripts right on your phone with completion, linting and find and replace.'
-			},
-			{
-				icon: 'zap',
-				title: 'NeonJS engine',
-				body: 'Our own NeonJS engine brings ES2025 syntax, modules and fetch, with code optimization for faster runs.'
-			},
-			{
-				icon: 'plug',
-				title: 'Plugin platform',
-				body: 'Add languages, APIs and other messengers from the plugin store. Plugins work in the GitHub build.'
-			},
-			{
-				icon: 'history',
-				title: 'MessengerBot compatibility',
-				body: 'Scripts written with the familiar response(room, msg, sender, …) function or API2’s BotManager run too.'
-			}
-		],
-		extrasLabel: 'And also',
-		extras: [
-			'Send photos and files',
-			'Test in the debug room',
-			'Home screen widgets and logs',
-			'Load .env variables',
-			'Send messages by room ID',
-			'Tablet and foldable layouts'
-		]
+		ai: {
+			title: ['Let an AI', 'build the bot'],
+			body: ['Say what kind of bot you want.', 'It fixes errors and tests the bot too.'],
+			alt: 'The StarLight AI screen, with a prompt field above earlier conversations',
+			label: 'Ask for things like',
+			requests: ['Post the weather every morning', 'Fix this error for me']
+		},
+		test: {
+			title: ['Try it before', 'it joins a chat'],
+			body: ['Talk to your bot in the debug room.', 'Nobody else sees the messages.'],
+			alt: 'The debug room, where the Haneulseom bot answered messages with text and a picture',
+			label: 'Change the setting and try again',
+			conditions: [
+				{ name: 'Room name', value: '디버그룸' },
+				{ name: 'Sender', value: 'debug_sender' },
+				{ name: 'Group chat', value: 'On' }
+			]
+		},
+		manage: {
+			title: ['Many bots,', 'separate switches'],
+			body: ['Turn every project on or off by itself.', 'Logs and errors are on the home screen.'],
+			alt: 'The project list: five bots are running, each with its switch turned on',
+			label: 'Try the switches',
+			on: 'Running',
+			off: 'Off'
+		}
 	},
 	code: {
-		eyebrow: 'Familiar code',
-		title: 'Bring your existing scripts',
-		body: 'With MessengerBot’s legacy style, a single response function is all you need. StarLight calls it whenever a message arrives.',
-		points: [
-			'Receives the familiar arguments: room, msg, sender and more',
-			'Reply to the same room with replier.reply()',
-			'Use ES6 syntax such as Promise and BigInt'
-		],
-		comment: 'Called for every incoming message'
-	},
-	plugins: {
-		eyebrow: 'Plugin development',
-		title: 'Build plugins in Kotlin',
-		body: 'A StarLight plugin (.slp) is an Android APK with a manifest. The Gradle plugin takes care of building, validating and deploying it to your device. Plugins load in the GitHub build of StarLight.',
-		points: [
-			'Packages every build variant as an .slp file',
-			'Generates and validates the starlight.json manifest',
-			'Turns problems that would only show up at runtime into build errors',
-			'Deploys with adb, restarts the app and streams logcat'
-		],
-		docs: 'Read the developer docs',
-		link: 'View the Gradle plugin',
-		deployComment: 'Deploy to the device and restart StarLight'
-	},
-	download: {
-		eyebrow: 'Download',
-		title: 'Get started now',
-		lead: 'Install it from Google Play. If you need plugins, download the GitHub build’s APK instead.',
-		steps: [
-			{ title: 'Install', body: 'Install it from Google Play, or download the APK and open it.' },
+		title: 'Your MessengerBot code runs too',
+		body: 'Pick the style you know.',
+		styles: [
 			{
-				title: 'Grant permissions',
-				body: 'Allow notification access and the other permissions the app asks for.'
+				name: 'StarLight',
+				code: 'export function onMessage(event) {\n  if (event.message === "/ping") {\n    event.room.send("pong!");\n  }\n}'
 			},
 			{
-				title: 'Make your first bot',
-				body: 'Create a project and try it in the debug room.'
+				name: 'MessengerBot legacy',
+				code: 'function response(\n  room, msg, sender, isGroupChat, replier\n) {\n  if (msg === "/ping") {\n    replier.reply("pong!");\n  }\n}'
+			},
+			{
+				name: 'MessengerBot API2',
+				code: 'const bot = BotManager.getCurrentBot();\n\nbot.addListener(Event.MESSAGE, (msg) => {\n  if (msg.content === "/ping") {\n    msg.reply("pong!");\n  }\n});'
 			}
 		],
+		engine: {
+			title: 'NeonJS, our own JavaScript engine',
+			body: 'It supports ECMAScript 2025, import and fetch, and runs about 1.8× as fast as Rhino 1.7.',
+			measured: 'Against compiled Rhino on an Android emulator, in the default mode',
+			docs: 'Read the NeonJS docs'
+		}
+	},
+	plugins: {
+		title: 'Add what’s missing with plugins',
+		items: [
+			{ id: 'discord', name: 'Discord', body: 'Receive messages from Discord servers' },
+			{ id: 'ide', name: 'Web IDE', body: 'Edit your bots in a PC browser' },
+			{ id: 'webserver', name: 'Web Server', body: 'Handle HTTP requests such as webhooks' },
+			{ id: 'mcp', name: 'MCP Server', body: 'Connect AI tools such as Claude Code' }
+		],
+		note: 'Plugins work in the APK version. You can also write your own in Kotlin.',
+		store: 'See all plugins',
+		docs: 'Read the developer docs'
+	},
+	openSource: {
+		title: 'All of the code is public',
+		body: 'StarLight is open source under GPL\u2060-\u20603.0. Bug reports and pull requests are welcome.',
+		github: 'View on GitHub'
+	},
+	download: {
+		title: 'Make your first bot',
+		lead: 'Free, for Android 8.0 and newer.',
+		apk: {
+			title: 'APK',
+			body: 'The version with every feature, plugins included.'
+		},
 		play: {
 			name: 'Google Play',
-			body: 'Google Play keeps it up to date. Plugins aren’t available.',
-			get: 'Install'
+			body: 'Google’s rules leave out some features, such as plugins. Google Play keeps it up to date.',
+			get: 'Get it on Google Play'
 		},
-		apk: {
-			title: 'GitHub build (APK)',
-			body: 'Supports plugins and in-app updates. It can’t be installed alongside the Google Play build.'
-		},
+		both: 'The two versions can’t be installed on the same device.',
 		channels: {
-			release: { name: 'Release', body: 'The most thoroughly tested, stable build.' },
-			beta: { name: 'Beta', body: 'New features land here first.' },
-			snapshot: { name: 'Snapshot', body: 'The latest development build. It may be unstable.' }
+			release: { name: 'Release', body: 'Stable build' },
+			beta: { name: 'Beta', body: 'New features land here first' },
+			snapshot: { name: 'Snapshot', body: 'In development, may be unstable' }
 		},
 		recommended: 'Recommended',
 		get: 'Download',
+		guide: 'How to install and make a first bot',
 		unavailable: 'Could not load version info.',
 		changelogTitle: 'Recent changes',
 		changelogAll: 'Full changelog',
@@ -430,12 +387,6 @@ const en: Messages = {
 		retryAfter: '.',
 		installHint: 'You may need to allow installing apps from unknown sources. It can’t be installed alongside the Google Play build.',
 		close: 'OK'
-	},
-	openSource: {
-		title: 'StarLight is open source',
-		body: 'It is released under the GPL-3.0 license. Bug reports and pull requests are always welcome, and the latest work happens on the nightly branch.',
-		github: 'View on GitHub',
-		privacy: 'Privacy policy'
 	},
 	footer: {
 		licenseBefore: 'Source code is licensed under ',

@@ -1,0 +1,140 @@
+/*
+ * The landing page's own look. It is a visitor's first contact with StarLight, so it doesn't borrow the
+ * app's or the docs' surfaces: plain paper, type that reads at a glance and real screens as the focus.
+ * Scoped with :has() because the header, footer and dialogs around it are shared with the other pages.
+ */
+
+:root:has(.landing) {
+	--font-sans: 'Wanted Sans Variable', 'Wanted Sans', 'Pretendard Variable', Pretendard, -apple-system,
+		BlinkMacSystemFont, system-ui, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+	--content: 1168px;
+
+	--bg: #101114;
+	--bg-alt: #101114;
+	--raised: #17181c;
+	--surface: #1b1c21;
+	--surface-hover: #24262c;
+	--border: rgb(255 255 255 / 0.1);
+	--border-strong: rgb(255 255 255 / 0.22);
+	--text: #f3f3f1;
+	--text-muted: #abaeb6;
+	--text-faint: #8b8e97;
+	--accent: #dfc199;
+	--accent-soft: rgb(223 193 153 / 0.14);
+	--shadow: none;
+
+	/* The hero's sky and its clouds */
+	--sky: #1c2a45;
+	--cloud-top: #3c4b6e;
+	--cloud-left: #303d5c;
+	--cloud-right: #27324d;
+	--switch-off: #4a4d55;
+
+	/* Behind code, in both themes */
+	--slab: #1e1f24;
+}
+
+:root[data-theme='light']:has(.landing) {
+	--bg: #eff1f4;
+	--bg-alt: #eff1f4;
+	--raised: #ffffff;
+	--surface: #ffffff;
+	--surface-hover: #ffffff;
+	--border: rgb(23 24 27 / 0.12);
+	--border-strong: rgb(23 24 27 / 0.28);
+	--text: #17181b;
+	--text-muted: #555860;
+	--text-faint: #6a6d76;
+	--sky: #c9d8eb;
+	--cloud-top: #ffffff;
+	--cloud-left: #e3e9f5;
+	--cloud-right: #ccd6ea;
+	--switch-off: #b9bcc4;
+	--accent: #7a5c30;
+	--accent-soft: rgb(122 92 48 / 0.1);
+}
+
+/* The logo's gold needs more depth on paper. */
+:root[data-theme='light']:has(.landing) .brand-mark {
+	color: #b98f52;
+}
+
+/* The download dialog sits inside the page but sizes its own title. */
+.landing h1,
+.landing h2:where(:not(dialog *)) {
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: -0.022em;
+	text-wrap: balance;
+}
+
+.landing h2:where(:not(dialog *)) {
+	font-size: clamp(1.75rem, 3.2vw, 2.375rem);
+}
+
+.landing h3 {
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+/* Hand-set line breaks: each part stays whole unless it can't fit on a line. */
+.landing .lines > span {
+	display: block;
+}
+
+.landing .band {
+	padding-block: clamp(72px, 8vw, 112px);
+}
+
+/* Anchors land below the fixed header. */
+.landing section[id] {
+	scroll-margin-top: 0;
+}
+
+.landing .text {
+	max-width: 30em;
+	color: var(--text-muted);
+	font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+
+.landing .button {
+	min-height: 52px;
+	border-radius: 14px;
+}
+
+.landing .button.primary {
+	background: var(--text);
+	color: var(--bg);
+	box-shadow: none;
+}
+
+.landing .button.primary:hover {
+	background: color-mix(in srgb, var(--text) 84%, var(--bg));
+}
+
+.landing .button.plain {
+	border-color: var(--border-strong);
+	background: var(--surface);
+	color: var(--text);
+}
+
+.landing .button.plain:hover {
+	border-color: var(--text-faint);
+}
+
+.landing .text-link {
+	color: var(--text);
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: var(--border-strong);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 6px;
+	transition: text-decoration-color 0.2s;
+}
+
+.landing .text-link:hover {
+	text-decoration-color: currentColor;
+}

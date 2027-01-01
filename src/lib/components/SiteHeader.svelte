@@ -12,6 +12,7 @@
 	const home = $derived(localizedHref(locale));
 	const docs = $derived(docsHref(locale));
 	const inDocs = $derived(page.route.id?.includes('/docs/') ?? false);
+	const onLanding = $derived(page.route.id === '/[[lang=lang]]');
 	const otherLocaleHref = $derived(alternateHref(locale === 'ko' ? 'en' : 'ko'));
 
 	const links = $derived([
@@ -21,7 +22,7 @@
 		{ id: 'download', label: t.nav.download }
 	]);
 
-	// Transparent over the night sky at the top, then a frosted bar once the page scrolls.
+	// Transparent at the top (over a night sky, except on the landing page), then a frosted bar once the page scrolls.
 	let scrolled = $state(false);
 	const updateScrolled = () => (scrolled = window.scrollY > 24);
 	onMount(updateScrolled);
@@ -31,7 +32,7 @@
 
 <a class="skip-link" href="#content">{t.nav.skip}</a>
 
-<header class="site-header" class:on-night={!scrolled} class:scrolled>
+<header class="site-header" class:on-night={!scrolled && !onLanding} class:scrolled>
 	<div class="container bar" class:wide={inDocs}>
 		<a class="brand" href="{home}#home" aria-label={t.nav.home}>
 			<span class="brand-mark"><Logo size={22} /></span>
@@ -238,7 +239,30 @@
 		}
 	}
 
+	/* Tighten the row before giving up the name: this is where a newcomer reads it. */
 	@media (max-width: 400px) {
+		.bar {
+			gap: 10px;
+		}
+
+		.brand {
+			gap: 8px;
+		}
+
+		.actions {
+			gap: 6px;
+		}
+
+		.lang {
+			padding-inline: 11px;
+		}
+
+		.lang :global(svg) {
+			display: none;
+		}
+	}
+
+	@media (max-width: 350px) {
 		.brand-name {
 			display: none;
 		}
